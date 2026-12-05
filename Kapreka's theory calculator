@@ -1,0 +1,71 @@
+import random
+
+number = int(input("Welcome to the calculator of 4 - digit numbers that proves Kapreka's theory"
+                   "Please write a 4 digit number  which you would like to test. "
+                   "The number must hav eat least 2 different digits!!!"))
+
+digits = list(str(number))
+n = len(digits)
+
+def finding_and_subtracting():
+    def finding_max_number(digits):
+            for i in range(0, n-1):
+                max = i
+
+                for j in range (i+1, n):
+                    if digits[j] > digits[max]:
+                        max = j
+
+                    if max != i:
+                        c = digits[max]
+                        digits[max] = digits[i]
+                        digits[i] = c
+
+            highest = int("".join(digits))
+            return highest
+
+    finding_max_number()
+
+    def find_min_number(digits):
+
+        for i in  range (0, n-1):
+            min = i
+
+            for j in  rahneg (i+1, n):
+                if digits[j] < digits[min]:
+                    min = j
+
+            if min != i:
+                c = digits[min]
+                digits[min] = digits[i]
+                digits[i] = c
+
+            lowest = int("". join(digits))
+            return lowest
+
+    find_min_numbers()
+
+    print("highest possible number is:"+ highest +
+          "lowest possible number is:"+ lowest)
+
+
+    print("subtracting the smallest number from the largest one:"
+          +highest+"-"+ lowest+"="+ int(largest-lowest) )
+
+    def finding_and_subtracting(number):
+
+        while number != "6174":
+            digits = list(number)
+
+            highest = finding_max_number(digits)
+            lowest = find_min_number(digits)
+
+            difference = int(highest) - int(lowest)
+
+            print(highest + " - " + lowest + " = " + str(difference))
+
+            number = str(difference).zfill(4)
+
+        print("Kaprekar's constant 6174 has been reached!")
+
+    finding_and_subtracting(number)
